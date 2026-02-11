@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #050505;
+  --color-liquid: #ffffff;
+  --color-accent: #EB5E28;
+  --color-accent-light: #FF7A45;
+  --color-surface: #0a0a0a;
+  --color-canvas: #080808;
+  --color-text-sub: rgba(255, 255, 255, 0.4);
+  --color-text-muted: rgba(255, 255, 255, 0.5);
+  --color-border-dim: rgba(255, 255, 255, 0.06);
+  
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  
+  --ease-fluid: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+body {
+  background-color: var(--color-void);
+  color: #fff;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection */
+::selection {
+  background: var(--color-accent);
+  color: white;
+}
+
+/* --- TYPOGRAPHY --- */
+.text-fluid {
+  font-size: clamp(3rem, 8vw, 10rem);
+  line-height: 0.85;
+}
+
+.text-fluid-sm {
+  font-size: clamp(2rem, 5vw, 6rem);
+  line-height: 0.9;
+}
+
+/* --- SECTION DIVIDER --- */
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08) 50%, transparent);
+}
+
+/* --- GLASS CARD --- */
+.glass-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-4px);
+}
+
+/* --- ACCENT LINE --- */
+.accent-line {
+  width: 60px;
+  height: 2px;
+  background: var(--color-accent);
+}
+
+/* --- MARQUEE --- */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 30s linear infinite;
+  will-change: transform;
+}
+
+/* --- NOISE TEXTURE --- */
+.noise {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.04;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* --- LIQUID GRADIENT --- */
+@keyframes fluidMove {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(30px, -50px, 0) scale(1.1); }
+  66% { transform: translate3d(-20px, 20px, 0) scale(0.9); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.liquid-gradient {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(ellipse at 30% 20%, rgba(235, 94, 40, 0.06) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 80%, rgba(255, 255, 255, 0.03) 0%, transparent 50%);
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+  animation: fluidMove 25s infinite ease-in-out;
+  backface-visibility: hidden;
+  transform: translate(-50%, -50%) translateZ(0);
+}
+
+/* --- HORIZONTAL RULE ANIMATION --- */
+@keyframes expandLine {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* --- COUNTER NUMBERS --- */
+.stat-number {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- FADE IN UP --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
